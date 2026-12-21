@@ -1,10 +1,11 @@
+import { ThemeProvider } from './context/ThemeProvider'
 import Header from './components/Header'
 import Home from './pages/Home'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <BrowserRouter>
         <Header />
         <main className='min-h-screen'>
@@ -14,7 +15,7 @@ function App() {
           </Routes>
         </main>
       </BrowserRouter>
-    </>
+    </ThemeProvider>
   )
 }
 

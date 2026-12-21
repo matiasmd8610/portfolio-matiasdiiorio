@@ -1,9 +1,15 @@
 // import React from 'react'
 
+import Hero from "../components/Hero"
+
 const Home = () => {
   return (
     <>
-        <section>Home</section>
+        <section>
+          <div className="container">
+            <Hero />
+          </div>
+        </section>
     </>
   )
 }

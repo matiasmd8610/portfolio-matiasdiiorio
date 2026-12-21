@@ -1,8 +1,11 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
-/* @import './_header.css'; */
+@import './_header.css';
 /* @import './_footer.css';
 @import './_sections.css'; */
+
+/* Tailwind `dark:` utilities follow the data-theme attribute, not the OS setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   /* Customize specific container breakpoint widths if needed */
@@ -17,6 +20,7 @@
 
   /* Define custom colors */
   --color-blue-main: #0F00DB;
+  --color-blue-extralight-01: #f0f7ff;
   --color-yellow-main: #F2FF38;
 }
 
@@ -29,15 +33,12 @@
 
 :root {
   --text: #222;
-  --bg: #fff;
-  --border: #e5e4e7;
+  --bg: var(--color-blue-extralight-01);
 
   --sans: 'Outfit', system-ui, 'Segoe UI', sans-serif;
   --heading: 'Outfit', system-ui, 'Segoe UI', sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -50,19 +51,10 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+:root[data-theme='dark'] {
+  --text: #f3f4f6;
+  --bg: #16171d;
+  color-scheme: dark;
 }
 
 html {
