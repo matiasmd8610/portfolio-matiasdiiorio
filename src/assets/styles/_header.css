@@ -1,10 +1,32 @@
 header {
     nav {
+        border: 1px solid var(--color-gray-light-01);
+        border-radius: 1.5rem;
+        padding: 0.65rem 1.5rem;
+        background-color: var(--color-white);
+        position: fixed;
+        top: 5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        width: 100vw;
+
+        @media (width >= 1024px) {
+            position: relative;
+            top: initial;
+            left: initial;
+            transform: initial;
+            width: auto;
+        }
+
         ul {
             li {
+                line-height: 1;
+
                 a {
-                    font-size: 16px;
-                    font-weight: 500;
+                    font-size: 13px;
+                    font-weight: 600;
+                    text-transform: uppercase;
                     /* color: var(--text);
                     text-decoration: none;
                     transition: color 0.3s ease;

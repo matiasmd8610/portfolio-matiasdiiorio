@@ -1,20 +1,19 @@
 import { ThemeProvider } from './context/ThemeProvider'
-import Header from './components/Header'
-import Home from './pages/Home'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Header from './components/layout/Header'
+import Hero from './components/sections/Hero'
+import About from './components/sections/About'
+// import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      {/* <BrowserRouter> */}
         <Header />
         <main className='min-h-screen'>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            {/* <Route path="/about" element={<About />} /> */}
-          </Routes>
+          <Hero />
+          <About />
         </main>
-      </BrowserRouter>
+      {/* </BrowserRouter> */}
     </ThemeProvider>
   )
 }
