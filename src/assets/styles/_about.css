@@ -1,0 +1,66 @@
+.marquee {
+  /* The strip stays light blue in both themes, so its text can't follow --text */
+  color: #222;
+
+  .marquee-track {
+    display: flex;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  /* Copies only exist to fill the loop */
+  .marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    /* Dot separator */
+    &::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      margin-inline: 1.375rem 2rem;
+      border-radius: 50%;
+      background-color: var(--blue-main);
+    }
+  }
+
+  .marquee-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    color: var(--blue-main);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee-group,
+    .marquee-group[aria-hidden='true'] {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      animation: marquee-scroll 30s linear infinite;
+    }
+
+    &:hover .marquee-group {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Each group moves by its own width, so the next copy lands where it started */
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}

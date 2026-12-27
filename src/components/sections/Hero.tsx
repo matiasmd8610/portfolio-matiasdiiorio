@@ -1,15 +1,15 @@
 // import React from 'react'
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import WeatherWidget from '../layout/WeatherWidget';
+import WeatherWidget from '../UI/WeatherWidget';
 
 const Hero = () => {
   return (
-    <section id='hero' className="hero h-screen">
+    <section id='hero' className="hero h-screen relative">
       <span className="portfolio-text absolute inset-0 uppercase">Design. Create. Code.</span>
-      <div className="container h-screen relative flex flex-col justify-center">
-        <h2 className="text-3xl font-bold tracking-tight mb-2"><span className='bullet'></span>Matias Di Iorio</h2>
-        <h1 className="text-6xl font-extrabold tracking-tight"><span className="text-blue-main">Senior</span> Frontend Developer</h1>
-        <p className="mt-4 lg:max-w-[40vw]">Desarrollo interfaces web modernas pixel-perfect, interactivas y accesibles con las últimas tecnologías. Me especializo en los frameworks React/Next.js y Wordpress.</p>
+      <div className="container h-screen flex flex-col justify-center">
+        <h2 className="text-3xl! xl:text-4xl! font-bold tracking-tight mb-2"><span className='bullet'></span>Matias Di Iorio</h2>
+        <h1 className="text-4xl xl:text-6xl font-extrabold tracking-tight"><span className="text-text-accent">Senior</span> Frontend Developer</h1>
+        <p className="mt-4 lg:max-w-[40vw]">Creo interfaces web modernas, pixel-perfect, interactivas y accesibles con las últimas tecnologías. Me especializo en los frameworks React/Next.js y Wordpress.</p>
         <div className="flex items-center gap-4">
           <a href="#" className="btn btn-primary self-start mt-8">
             Ver Proyectos

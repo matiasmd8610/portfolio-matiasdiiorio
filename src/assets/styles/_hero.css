@@ -16,12 +16,23 @@
     color: #444444;
   }
 
+  h1 {
+    /* .typewriter-cursor {
+      display: inline-block;
+      width: 0.07em;
+      height: 0.9em;
+      margin-left: 0.08em;
+      vertical-align: -0.1em;
+      background-color: var(--blue-main);
+    } */
+  }
+
   h2 {
     .bullet {
       display: inline-block;
       width: 10px;
       height: 10px;
-      background-color: var(--color-blue-main);
+      background-color: var(--blue-main);
       border-radius: 50%;
       margin-right: 0.75rem;
       transform: translateY(-5px);

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import './_header.css';
 @import './_hero.css';
+@import './_about.css';
 /* @import './_footer.css';
 @import './_sections.css'; */
 
@@ -19,14 +20,25 @@
   --container-2xl: 1400px;
 
   /* Define custom colors */
+  /*Primitive tokens: the raw palette*/
   --color-white: #fff;
-  --color-black: #000;
+  --black: #000;
   --color-gray-extralight-01: #f5f5f5;
   --color-gray-light-01: #ddd;
-  --color-blue-main: #0F00DB;
+  --blue-main: #0F00DB;
   --color-blue-dark: #0c00af;
   --color-blue-extralight-01: #f0f7ff;
   --color-yellow-main: #F2FF38;
+
+  --box-border-radius: 0.5rem;
+
+  /*Semantic tokens: naming intent*/
+  --color-text-primary: var(--black);
+  --color-text-accent: var(--blue-main);
+  --color-bg-primary: var(--blue-main);
+  --color-bg-secondary: var(--color-yellow-main);
+  
+ 
 }
 
 /* Force the global container to center and have default horizontal padding */
@@ -64,7 +76,7 @@
 
 html {
   scroll-behavior: smooth !important;
-  scrollbar-color: var(--color-blue-main) #e2e8f0; /* First color: thumb | Second color: track */
+  scrollbar-color: var(--blue-main) #e2e8f0; /* First color: thumb | Second color: track */
   scrollbar-width: thin; /* Optional: 'auto', 'thin', or 'none' */
 }
 
@@ -80,7 +92,7 @@ body {
 
 ::selection {
   color: var(--color-white);
-  background: var(--color-blue-main);
+  background: var(--blue-main);
 }
 
 /* #root {
@@ -97,11 +109,11 @@ body {
 
 @keyframes bullet-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-blue-main) 60%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue-main) 60%, transparent);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-blue-main) 0%, transparent);
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--blue-main) 0%, transparent);
   }
 }
 
@@ -116,20 +128,27 @@ h2 {
   letter-spacing: -0.02em;
 }
 
+h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
 .btn {
   display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.8rem 3.5rem 0.8rem 1.5rem;
-    border-radius: 1.5rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
-    position: relative;
-    line-height: 1.2;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 3.5rem 0.8rem 1.5rem;
+  border-radius: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+  position: relative;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 14px;
 
   .icon {
     display: inline-flex;
@@ -148,8 +167,10 @@ h2 {
   }
 
   &.btn-primary {
-    background-color: var(--color-blue-main);
-    color: #fff;
+    --button-primary-background: var(--blue-main);
+    --button-primary-color: var(--color-white);
+    background-color: var(--button-primary-background);
+    color: var(--button-primary-color);
 
     &:hover {
       background-color: var(--color-blue-dark);
@@ -157,8 +178,10 @@ h2 {
   }
 
   &.btn-secondary {
-    background-color: var(--color-yellow-main);
-    color: #000;
+    --button-secondary-background: var(--color-yellow-main);
+    --button-secondary-color: #000;
+    background-color: var(--button-secondary-background);
+    color: var(--button-secondary-color);
 
     &:hover {
       background-color: darken(var(--color-yellow-main), 10%);
@@ -167,19 +190,46 @@ h2 {
 
   &.btn-outline {
     background-color: transparent;
-    border: 2px solid var(--color-blue-main);
-    color: var(--color-blue-main);
+    border: 2px solid var(--blue-main);
+    color: var(--blue-main);
 
     .icon {
-      background-color: var(--color-blue-main);
+      background-color: var(--blue-main);
       color: #fff;
     }
 
     &:hover {
-      background-color: var(--color-blue-main);
+      background-color: var(--blue-main);
       color: #fff;
     }
   }
+}
+
+.section-label {
+  position: relative;
+
+  span {
+    @apply text-xs uppercase bg-bg-primary text-white px-4 py-1 rounded-3xl font-bold;
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.1em;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--blue-main) 20%, transparent);
+    left: 0;
+    top: 52%;
+    width: 100%;
+    z-index: -1;
+  }
+}
+
+.shadow-card {
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1), 0px 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 
