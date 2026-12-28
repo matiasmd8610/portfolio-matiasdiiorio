@@ -14,6 +14,25 @@
     opacity: 0.08;
     top: 15vh;
     color: #444444;
+
+    span {
+      opacity: 0;
+
+      &:nth-child(1) {
+        animation: focusOpacityIn 1s linear forwards;
+        animation-delay: 2s;
+      }
+
+      &:nth-child(2) {
+        animation: focusOpacityIn 1s linear forwards;
+        animation-delay: 3s;
+      }
+
+      &:nth-child(3) {
+        animation: focusOpacityIn 1s linear forwards;
+        animation-delay: 4s;
+      }
+    }
   }
 
   h1 {
