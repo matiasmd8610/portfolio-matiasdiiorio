@@ -1,0 +1,157 @@
+.experience {
+  --dot-size: 20px;
+  --rail-gap: 1rem;
+  --rail-color: var(--blue-main);
+
+  @media (width >= 1024px) {
+    --rail-gap: 2.5rem;
+  }
+
+  /* Progress line */
+  .experience-rail {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: var(--dot-size);
+
+    &::before,
+    .experience-fill {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: calc(50% - 1px);
+      width: 2px;
+    }
+
+    &::before {
+      background-color: color-mix(in srgb, var(--text) 25%, transparent);
+    }
+  }
+
+  .experience-fill {
+    background-color: var(--rail-color);
+    transform-origin: top;
+  }
+
+  .experience-dot {
+    position: absolute;
+    left: 0;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    margin-top: calc(var(--dot-size) / -2);
+    border: 2px solid var(--text);
+    border-radius: 50%;
+    background-color: var(--bg);
+    transition: border 0.2s ease, background-color 0.2s ease;
+
+    &.is-reached {
+      border: 6px solid var(--rail-color);
+      background-color: var(--color-white);
+    }
+  }
+
+  .experience-list {
+    display: grid;
+    gap: 1.5rem;
+
+    > li {
+      position: relative;
+      padding-left: calc(var(--dot-size) + var(--rail-gap));
+    }
+
+    .experience-dot {
+      top: 2.5rem;
+    }
+  }
+
+  /* Cards */
+  .experience-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-gray-300);
+    background-color: var(--color-white);
+    color: var(--text);
+    transition: transform 0.5s ease-out, box-shadow 0.5s ease-out, border-color 0.5s ease-in-out;
+
+    /* Waiting for the line: slightly lower and tilted back */
+    @media (prefers-reduced-motion: no-preference) {
+      /* transform: perspective(1200px) translateY(16px) rotateX(5deg); */
+      transform: perspective(1200px) translateY(30px) rotateX(16deg);
+    }
+
+    @media (width >= 1024px) {
+      padding: 2.25rem 2.5rem;
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 1.0769rem + 0.7692vw, 2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: var(--color-text-heading);
+    }
+  }
+
+  /* The line reached this card: it settles into place and lifts off the page */
+  .experience-dot.is-reached + .experience-card {
+    transform: none;
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.25);
+    border-color: var(--color-border-accent);
+  }
+
+  /* --text is almost white in the dark theme, so white cards would hide it */
+  [data-theme='dark'] & .experience-card {
+    border-color: var(--color-gray-700);
+    background-color: #20222b;
+  }
+
+  .experience-meta {
+    font-weight: 500;
+  }
+
+  .experience-tasks {
+    display: grid;
+    gap: 0.25rem;
+    /* max-width: 50rem; */
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-size: 1rem;
+
+    li {
+      &::marker {
+        color: var(--color-text-accent);
+      }
+    }
+  }
+
+  .experience-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+
+    /* Same chip as .section-label, outlined instead of filled */
+    li {
+      @apply text-xs uppercase px-4 py-1 rounded-3xl font-bold border border-gray-300 dark:border-gray-700;
+      display: inline-flex;
+      align-items: center;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  .experience-header {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-bottom: 1rem;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+  }
+}

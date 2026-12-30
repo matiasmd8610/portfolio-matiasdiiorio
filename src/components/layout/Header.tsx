@@ -9,28 +9,50 @@ import EmailIcon from '@mui/icons-material/Email'
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { useTheme } from '../../context/useTheme'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 
+const STICKY_OFFSET = 60;
+const SCROLL_KEY = 'scroll-y';
+
+// Scroll position to go back to after a refresh (0 when there is none). The browser
+// only restores it after the first render, and sometimes not at all, because the page
+// is still empty when it loads.
+const getRestoredScroll = (): number => {
+  const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  const isRestored = navigation?.type === 'reload' || navigation?.type === 'back_forward';
+  const savedScroll = Number(sessionStorage.getItem(SCROLL_KEY));
+  return isRestored && savedScroll >= STICKY_OFFSET ? savedScroll : 0;
+}
 
 const Header = () => {
   const { theme, toggleTheme } = useTheme();
   const [activeMenu, setActiveMenu] = useState<boolean>(false);
-  const [sticky, setSticky] = useState<string>('');
+  const [restoredScroll] = useState<number>(getRestoredScroll);
+  const [sticky, setSticky] = useState<string>(restoredScroll ? 'is-sticky no-animation' : '');
 
   const toggleMenu = () => {
     setActiveMenu(!activeMenu);
   }
 
   const isSticky = () => {
-    const stickyClass = window.scrollY >= 60 ? "is-sticky" : "";
-    setSticky(stickyClass);
+    const isScrolled = window.scrollY >= STICKY_OFFSET;
+    // Keep the current class while scrolled, so "no-animation" lasts until the user returns to the top.
+    setSticky((current) => (isScrolled ? current || 'is-sticky' : ''));
   };
 
+  useLayoutEffect(() => {
+    if (restoredScroll) window.scrollTo({ top: restoredScroll, behavior: 'instant' });
+  }, [restoredScroll]);
+
   useEffect(() => {
+    const saveScroll = () => sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+
     window.addEventListener("scroll", isSticky);
+    window.addEventListener("pagehide", saveScroll);
 
     return () => {
         window.removeEventListener("scroll", isSticky);
+        window.removeEventListener("pagehide", saveScroll);
     };
   }, []);
 

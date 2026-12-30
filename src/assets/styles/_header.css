@@ -6,6 +6,10 @@ header {
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         animation: transitionHeader 1s;
 
+        &.no-animation {
+            animation: none;
+        }
+
         /* nav {
             border-color: transparent;
         } */
