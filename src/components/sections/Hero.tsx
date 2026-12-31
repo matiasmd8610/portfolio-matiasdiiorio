@@ -12,7 +12,7 @@ const Hero = () => {
         <h1 className="text-4xl xl:text-6xl font-extrabold tracking-tight"><ScrambleText accent="Senior" rest=" Frontend Developer" /></h1>
         <p className="mt-4 lg:max-w-[40vw]">Creo interfaces web modernas, pixel-perfect, interactivas y accesibles con las últimas tecnologías. Me especializo en los frameworks React/Next.js y Wordpress.</p>
         <div className="flex flex-col xl:flex-row items-center gap-4 mt-8">
-          <a href="#" className="btn btn-primary self-start">
+          <a href="#projects" className="btn btn-primary self-start">
             Ver Proyectos
             <span className="icon">
               <ArrowDownwardIcon fontSize="small" className="text-black" />

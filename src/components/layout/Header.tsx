@@ -70,7 +70,7 @@ const Header = () => {
                 <a href="#about" className="inline-flex items-center"><PersonIcon fontSize="small" className="mr-1.5 text-text-accent" />Sobre mi</a>
               </li>
               <li>
-                <a href="#proyects" className="inline-flex items-center"><FolderIcon fontSize="small" className="mr-1.5 text-text-accent" />Proyectos</a>
+                <a href="#projects" className="inline-flex items-center"><FolderIcon fontSize="small" className="mr-1.5 text-text-accent" />Proyectos</a>
               </li>
               <li>
                 <a href="#experience" className="inline-flex items-center"><PsychologyIcon fontSize="small" className="mr-1.5 text-text-accent" />Experiencia</a>
@@ -94,7 +94,7 @@ const Header = () => {
               {theme === 'light' ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
             </button>
             <a href="#" className="p-2 cursor-pointer leading-none bg-white hover:bg-blue-600 transition-colors border border-gray-400 aspect-square flex items-center justify-center rounded-full" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" stroke-linecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <path d="M15.5 9a5 5 0 0 1 5 5v6.5h-3.75V14a1.25 1.25 0 0 0-2.5 0v6.5H10.5V14a5 5 0 0 1 5-5Z"></path><path d="M3.5 9.75h3.75V20.5H3.5Z"></path>
                 <circle cx="5.4" cy="5.4" r="1.9"></circle>
               </svg>

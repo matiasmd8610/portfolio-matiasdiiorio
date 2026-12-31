@@ -2,7 +2,9 @@
 @import './_header.css';
 @import './_hero.css';
 @import './_about.css';
+@import './_card.css';
 @import './_experience.css';
+@import './_projects.css';
 @import './_theme.css';
 /* @import './_footer.css';
 @import './_sections.css'; */
@@ -103,7 +105,7 @@ h2 {
     border-radius: 50%;
     background-color: var(--color-white);
     position: absolute;
-    z-index: 1;
+    /* z-index: 1; */
     aspect-ratio: 1/1;
     height: 30px;
     position: absolute;

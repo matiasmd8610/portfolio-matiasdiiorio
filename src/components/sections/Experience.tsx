@@ -4,7 +4,7 @@ import { JOBS } from '../../data/experience';
 import type { Job } from '../../data/experience';
 
 const JobCard = ({ job }: { job: Job }) => (
-  <article className="experience-card">
+  <article className="card experience-card">
     <div className='experience-header'>
         <div>
             <h3>{job.role}</h3>
@@ -23,7 +23,7 @@ const JobCard = ({ job }: { job: Job }) => (
       ))}
     </ul>
     {job.technologies && (
-      <ul className="experience-technologies">
+      <ul className="card-technologies">
         {job.technologies.map((technology) => (
           <li key={technology}>{technology}</li>
         ))}

@@ -1,0 +1,200 @@
+.projects {
+  /* Description on the left, filters on the right; stacked on small screens */
+  .project-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+
+    @media (width >= 64rem) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 0.375rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.375rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 1.75rem;
+    background-color: var(--color-white);
+
+    button {
+      padding: 0.625rem 1.25rem;
+      border-radius: 1.5rem;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--blue-main) 12%, transparent);
+      }
+
+      &[aria-pressed='true'] {
+        background-color: var(--blue-main);
+        color: var(--color-white);
+      }
+    }
+  }
+
+  :is(button, a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .project-grid {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .project-card {
+    height: 100%;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--color-border-accent);
+      box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  .project-media {
+    position: relative;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background: linear-gradient(180deg, rgba(15, 0, 219, 1) 0%, rgba(172, 153, 255, 1) 39%, rgba(228, 219, 255, 1) 73%); */
+    border: 1px solid var(--color-border-accent);
+
+    img {
+      /* position: absolute; */
+      /* inset: 0; */
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      img {
+        transition: transform 0.5s ease-out;
+      }
+
+      /* .project-card:hover & img {
+        transform: scale(1.05);
+      } */
+    }
+  }
+
+  /* Wide cards: text on the left, image on the right filling the card's height */
+  @media (width >= 48rem) {
+    .is-wide {
+      grid-column: span 2;
+
+      .project-card {
+        flex-direction: row-reverse;
+      }
+
+      .project-media {
+        flex: 0 0 50%;
+        aspect-ratio: auto;
+        min-height: 20rem;
+        max-height: 500px;
+      }
+    }
+  }
+
+  .project-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .project-category {
+    @apply text-xs uppercase bg-bg-primary text-white px-4 py-1 rounded-3xl font-bold;
+    letter-spacing: 0.1em;
+  }
+
+  /* .project-year {
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-text-accent);
+  } */
+
+  .project-description {
+    font-size: 1rem;
+  }
+
+  /* Keeps chips and links at the bottom, aligned across the row */
+  .card-technologies {
+    margin-top: auto;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+[data-theme='dark'] .projects {
+  .project-filters {
+    border-color: var(--color-gray-700);
+    background-color: #20222b;
+
+    button:not([aria-pressed='true']):hover {
+      background-color: var(--color-gray-700);
+    }
+  }
+
+  /* --color-text-heading stays black in the dark theme */
+  h3 {
+    color: var(--text);
+  }
+}

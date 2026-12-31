@@ -3,6 +3,7 @@ import Header from './components/layout/Header'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Experience from './components/sections/Experience'
+import Projects from './components/sections/Projects'
 // import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
           <Hero />
           <About />
           <Experience />
+          <Projects />
           {/* <About /> */}
         </main>
       {/* </BrowserRouter> */}
